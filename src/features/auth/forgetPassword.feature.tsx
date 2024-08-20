@@ -1,0 +1,73 @@
+'use client'
+
+import React from "react"
+
+import { Container, Header, Content, Footer, Form, Button, Navbar, Panel, Input, Stack, VStack, Divider, InputGroup } from 'rsuite';
+import { FaGithub, FaHourglassEnd, FaHourglassHalf, FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
+import { FiLogIn } from "react-icons/fi"
+import { BsFillSendFill } from "react-icons/bs"
+
+
+const SendOTP = React.forwardRef((props, ref: React.ForwardedRef<HTMLDivElement>) => {
+    const [send, setSend] = React.useState(false);
+    const handleChange = () => {
+        setSend(!send);
+    };
+    return (
+        <InputGroup inside ref={ref} {...props}>
+            <Input type='text'/>
+            <InputGroup.Button onClick={handleChange}>
+                {send ? <FaHourglassHalf /> : <BsFillSendFill />}
+            </InputGroup.Button>
+        </InputGroup>
+    );
+});
+
+interface ForgetPasswordFeatureProps {
+
+}
+
+export default function ForgetPasswordFeature(props: ForgetPasswordFeatureProps) {
+
+    return (
+        <>
+            <Container>
+                <Header>
+                    <Navbar appearance="inverse">
+                        <Navbar.Brand href="\">About Me</Navbar.Brand>
+                    </Navbar>
+                </Header>
+                <Content>
+                    <Stack alignItems="center" justifyContent="center" style={{ height: '100%', marginTop: "20px" }}>
+                        <Panel header="Sign in" bordered style={{ width: 400 }}>
+                            <Form fluid>
+                                <Form.Group>
+                                    <Form.ControlLabel>Email address</Form.ControlLabel>
+                                    <Form.Control name="email" accepter={SendOTP} />
+                                    <Form.HelpText>1m 32s</Form.HelpText>
+                                </Form.Group>
+                                <Form.Group>
+                                    <Form.ControlLabel>OTP</Form.ControlLabel>
+                                    <Form.Control name="otp" />
+                                </Form.Group>
+
+                                <VStack spacing={10}>
+                                    <Button appearance="primary" block>
+                                        Submit
+                                    </Button>
+                                    <a href="/signup">Create new account?</a>
+                                </VStack>
+                            </Form>
+
+                            <Divider>OR</Divider>
+
+                            <Button endIcon={<FiLogIn />} block href="/signin">
+                                SignIn
+                            </Button>
+                        </Panel>
+                    </Stack>
+                </Content>
+            </Container>
+        </>
+    )
+}
