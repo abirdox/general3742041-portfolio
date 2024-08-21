@@ -5,7 +5,7 @@ import { Navbar, Nav } from 'rsuite';
 import HomeIcon from '@rsuite/icons/legacy/Home';
 import CogIcon from '@rsuite/icons/legacy/Cog';
 
-export default function AdminHeaderNavigationFeature() {
+export default function AdminHeaderNavigationComponent() {
     const [activeKey, setActiveKey] = useState(null);
 
     return (

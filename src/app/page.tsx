@@ -1,10 +1,10 @@
-import MainView from "@/views/app/main.view";
+import AppView from "@/views/app/app.view";
 
 export default function Home() {
-  
+
   return (
     <>
-      <MainView/>
+      <AppView />
     </>
   );
 }

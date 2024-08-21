@@ -1,5 +1,5 @@
 
-export default function AdminFooterFeature() {
+export default function AdminFooterComponent() {
 
 
 

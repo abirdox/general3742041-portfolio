@@ -1,5 +1,5 @@
-import AdminFooterFeature from "@/features/footer/admin-footer.feature";
-import AdminHeaderNavigationFeature from "@/features/header/admin-header-navigation.feature";
+import AdminFooterFeature from "@/components/footer/admin-footer.component";
+import AdminHeaderNavigationFeature from "@/components/header/admin-header-navigation.component";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Container, Header, Content, Footer, Sidebar } from 'rsuite';

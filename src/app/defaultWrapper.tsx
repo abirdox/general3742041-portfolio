@@ -20,7 +20,7 @@ export function DefaultWrapper({ children }: { children: React.ReactNode }) {
                     pauseOnFocusLoss
                     draggable
                     pauseOnHover
-                    theme="light" />
+                    theme="dark" />
             </PrimeReactProvider>
         </>
     )
