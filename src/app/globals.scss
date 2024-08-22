@@ -52,8 +52,21 @@ body {
     }
 
     #details {
-      width: 70%;
+      text-align: justify;
       padding: 20px 0;
+    }
+
+    .text-highlight-full {
+      color: #1bea08;
+      font-family: sans-serif;
+      font-size: 25px;
+      padding: 0 0px
+    }
+
+    .text-highlight-mid {
+      color: #1bea08;
+      font-size: 20px;
+      padding: 0 0px
     }
   }
 
@@ -70,8 +83,22 @@ body {
     }
 
     #about-service {
-      width: 70%;
+      // width: 70%;
+      text-align: justify;
       padding: 20px 0;
+    }
+
+    .text-highlight-full {
+      color: #1bea08;
+      font-family: sans-serif;
+      font-size: 25px;
+      padding: 0 0px
+    }
+
+    .text-highlight-mid {
+      color: #a8ffa0;
+      font-weight: 600;
+      padding: 0 0px
     }
 
     #card-panel {
@@ -97,9 +124,27 @@ body {
       color: #EAB308;
     }
 
-
     #details {
+      text-align: justify;
       padding: 20px 0;
+    }
+
+    #sub-details {
+      text-align: justify;
+      padding: 50px 0;
+    }
+
+    .text-highlight-full {
+      color: #1bea08;
+      font-family: sans-serif;
+      font-size: 25px;
+      padding: 0 0px
+    }
+
+    .text-highlight-mid {
+      color: #1bea08;
+      font-size: 20px;
+      padding: 0 0px
     }
   }
 
@@ -108,7 +153,7 @@ body {
 
     #info-wrapper {
       padding: "20px";
-      padding-left: 80px;
+      // padding-left: 80px;
       text-align: center;
     }
 
@@ -123,6 +168,19 @@ body {
 
     #details {
       padding: 20px 0;
+    }
+
+    .text-highlight-full {
+      color: #1bea08;
+      font-family: sans-serif;
+      font-size: 25px;
+      padding: 0 0px
+    }
+
+    .text-highlight-mid {
+      color: #1bea08;
+      font-size: 20px;
+      padding: 0 0px
     }
 
     #frame-image {
@@ -143,9 +201,24 @@ body {
       color: #EAB308;
     }
 
-    #about-service {
-      width: 70%;
+    #resume-wrapper {}
+
+    #details {
+      text-align: justify;
       padding: 20px 0;
+    }
+
+    .text-highlight-full {
+      color: #1bea08;
+      font-family: sans-serif;
+      font-size: 25px;
+      padding: 0 0px
+    }
+
+    .text-highlight-mid {
+      color: #1bea08;
+      font-size: 20px;
+      padding: 0 0px
     }
 
     #card-panel {
@@ -170,7 +243,21 @@ body {
     }
 
     #details {
+      text-align: justify;
       padding: 20px 0;
+    }
+
+    .text-highlight-full {
+      color: #1bea08;
+      font-family: sans-serif;
+      font-size: 25px;
+      padding: 0 0px
+    }
+
+    .text-highlight-mid {
+      color: #1bea08;
+      font-size: 20px;
+      padding: 0 0px
     }
 
     #frame-image {
@@ -184,7 +271,6 @@ body {
 
     #info-wrapper {
       padding: "20px";
-      padding-left: 80px;
       text-align: center;
     }
 
@@ -198,7 +284,25 @@ body {
     }
 
     #details {
+      text-align: center;
       padding: 20px 0;
+    }
+
+    .text-highlight-full {
+      color: #1bea08;
+      font-family: sans-serif;
+      font-size: 25px;
+      padding: 0 0px
+    }
+
+    .text-highlight-mid {
+      color: #1bea08;
+      font-size: 20px;
+      padding: 0 0px
+    }
+
+    #connect-wrapper {
+      padding-top: 60px;
     }
 
     #contact-wrapper {

@@ -8,7 +8,11 @@ export default function DefaultBasicBlogFeature() {
                     <Row className="show-grid">
                         <div id="info-wrapper">
                             <span id="title-head">My</span> <span id="title-tail">Article</span>
-                            <p id="details">There are many variations of passages ofLorem Ipsum available, but the majority havesuffered alteration in some form, by injected humour,</p>
+                            <p id="details">
+                                I am passionate about sharing my knowledge with the tech community. On
+                                <span className="text-highlight-full"> Medium</span>, I write articles that delve into various topics, including web and mobile development, offering insights and practical advice. Additionally, I create tech tutorial videos on
+                                <span className="text-highlight-full"> YouTube</span>, where I break down complex concepts into easy-to-understand lessons. My goal is to make learning accessible and help others enhance their skills while staying informed about the latest industry trends.
+                            </p>
                         </div>
                     </Row>
                     <Row className="show-grid">
@@ -46,6 +50,7 @@ export default function DefaultBasicBlogFeature() {
                         </Col>
                     </Row>
                 </Grid>
-            </div>        </>
+            </div>
+        </>
     );
 }

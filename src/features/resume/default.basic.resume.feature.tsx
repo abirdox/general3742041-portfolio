@@ -15,10 +15,15 @@ export default function DefaultBasicResumeFeature() {
             <div>
                 <Grid fluid>
                     <Row className="show-grid">
-                        <Col xs={16}>
-                            <div id="service-wrapper">
+                        <Col xs={24}>
+                            <div id="resume-wrapper">
                                 <span id="title-head">My</span> <span id="title-tail">Experience</span>
-                                <p id="about-service">There are many variations of passages ofLorem Ipsum available, but the majority have suffered alteration in some form, by injected humour,</p>
+                                <p id="details">
+                                    Currently, I'm working at
+                                    <span className="text-highlight-full"> ELO Byte</span>, where I've been focusing on NestJS since March 2023 and continue to contribute to the team. I started my professional journey as a 
+                                    <span className="text-highlight-full"> Java Developer</span> at Tiger ERP, where I worked from 
+                                    <span className="text-highlight-full"> February 2020</span> to January 2021. After that, I joined ADN Diginet, where I utilized ReactJS and Python FastAPI from February 2021 to March 2023.
+                                </p>
                             </div>
                         </Col>
                     </Row>

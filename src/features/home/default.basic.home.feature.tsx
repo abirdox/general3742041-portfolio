@@ -10,7 +10,9 @@ export default function DefaultBasicHomeFeature() {
                             <div id="info-wrapper">
                                 <p id="hello">Hello, Welcome</p>
                                 <span id="name">I m Abir Hosen Ashik</span>
-                                <p id="details">I am a person who is positive about every aspect of life. There are many things I like to do, to see, and to experience. I like to read, I like to write; I like</p>
+                                <p id="details">
+                                Above<span className="text-highlight-full"> 4 years</span> of professional practices, I have gain knowledge on Application Development, Agile SDLC. Ensured the release of good interactive Application that provides intuitive and secure experience for clients. I have work on some project including ERP, Lead-generation, Marketing Automation, Cloud Server Management, Migration Job Portal and Microservices.
+                                </p>
                             </div>
                         </Col>
                         <Col xs={8} >

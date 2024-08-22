@@ -13,10 +13,13 @@ export default function DefaultBasicContactFeature() {
                     <Row className="show-grid">
                         <div id="info-wrapper">
                             <span id="title-head">Contact</span> <span id="title-tail">Me</span>
-                            <p id="details">There are many variations of passages ofLorem Ipsumavailable, but the majority havesuffered alteration in some form, by injected humour,</p>
+                            <p id="details">
+                                Feel free to reach out to me for any assistance, inquiries, or professional and personal project needs. I'm always open to connecting, whether it's for collaboration, hiring, consulting, or simply to
+                                <span className="text-highlight-full"> help</span> with any questions you might have. I'm here to contribute my expertise and support you in achieving your goals.
+                            </p>
                         </div>
                     </Row>
-                    <Row className="show-grid">
+                    <Row className="show-grid" id="connect-wrapper">
                         <Col xs={14} >
                             <div id="contact-wrapper">
                                 <p id="info">
