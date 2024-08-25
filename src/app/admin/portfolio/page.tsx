@@ -1,10 +1,11 @@
 'use client'
 
-import AdminView from "@/views/admin/admin.view";
 import { useState } from "react";
 import { usePathname } from 'next/navigation'
+import AdminPortfolioView from "@/views/admin/portfolio/admin-portfolio.view";
+import { Col, Grid, Row } from "rsuite";
 
-export default function Home() {
+export default function Page() {
 
   const [viewRoute, setViewRoute] = useState('')
 
@@ -13,8 +14,6 @@ export default function Home() {
 
 
   return (
-    <>
-      portfolio
-    </>
+      <AdminPortfolioView />
   );
 }

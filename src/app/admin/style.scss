@@ -1,0 +1,126 @@
+// Template
+.default-template-view {
+
+    .default-template-view-header {
+        z-index: 1;
+
+        .default-view-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+
+            ul {
+                width: 100%;
+            }
+        }
+    }
+
+    .default-template-view-content {
+        padding-top: 60px;
+    }
+}
+
+// Dark Theme  ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme
+// Dark Theme  ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme
+// Dark Theme  ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme
+.dark-theme {
+
+    p,
+    span,
+    label,
+    a,
+    td {
+        color: white;
+    }
+
+    .default-template-view {
+        .default-template-view-header {
+            .default-view-navbar {
+                background-color: #141d35;
+                box-shadow: 0px 8px 16px 0px #111827;
+
+                .rs-navbar-item:hover {
+                    background-color: white;
+                    color: #111827 !important;
+                }
+
+                .rs-dropdown {
+                    a:hover {
+                        background-color: white;
+                        color: #111827 !important;
+                    }
+                }
+
+                .rs-dropdown-menu {
+                    background-color: #090d18;
+                    color: white;
+
+                    li {
+                        color: white;
+                    }
+
+                    .rs-dropdown-item-active {
+                        color: black;
+                    }
+
+                    :hover {
+                        background-color: white;
+                        color: #111827 !important;
+                    }
+                }
+            }
+        }
+
+        .default-template-view-content {}
+    }
+}
+
+// Light Theme  ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme
+// Light Theme  ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme
+// Light Theme  ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme
+
+.light-theme {
+
+    p,
+    span,
+    label,
+    a,
+    td {
+        color: #182546;
+    }
+
+    .default-template-view {
+
+        .default-template-view-header {
+
+            .default-view-navbar {
+                // background-color: #090d18;
+                box-shadow: 0px 8px 16px 6px #cacaca;
+
+                a {
+                    // color: white;
+
+                    li {
+                        // color: white;
+                    }
+
+                    .rs-dropdown-item-active {
+                        // color: black;
+                    }
+
+                    :hover {
+                        // background-color: white;
+                        // color: black;
+                    }
+                }
+
+                ul {
+                    // background-color: #111827;
+                }
+            }
+        }
+
+        .default-template-view-content {}
+    }
+}

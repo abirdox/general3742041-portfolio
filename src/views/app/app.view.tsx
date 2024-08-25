@@ -1,10 +1,10 @@
-import DefaultAppView from "./default.app.view";
+import DefaultTemplateView from "./default-template-view/default.template.view";
 
 
 export default function AppView() {
   return (
     <>
-      <DefaultAppView />
+      <DefaultTemplateView />
     </>
   );
 }

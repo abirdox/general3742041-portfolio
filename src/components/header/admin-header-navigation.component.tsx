@@ -1,28 +1,78 @@
 'use client'
 
 import { useState } from 'react';
-import { Navbar, Nav } from 'rsuite';
+import { Grid, Row, Col, Navbar, Nav, Dropdown, ButtonToolbar } from 'rsuite';
 import HomeIcon from '@rsuite/icons/legacy/Home';
 import CogIcon from '@rsuite/icons/legacy/Cog';
+import { changeAuthorized, updateSession } from '@/features/auth/redux/slice';
+import { useDispatch } from 'react-redux';
 
 export default function AdminHeaderNavigationComponent() {
+
+    const dispatch = useDispatch();
     const [activeKey, setActiveKey] = useState(null);
 
     return (
         <>
-            <Navbar appearance="inverse">
-                <Navbar.Brand href="/">About Me</Navbar.Brand>
-                <Nav onSelect={setActiveKey} activeKey={activeKey} pullRight>
-                    <Nav.Item eventKey="1" href="/admin/home">Home</Nav.Item>
-                    <Nav.Item eventKey="2" href="/admin/about">About</Nav.Item>
-                    <Nav.Item eventKey="3" href="/admin/service">Service</Nav.Item>
-                    <Nav.Item eventKey="4" href="/admin/portfolio">Portfolio</Nav.Item>
-                    <Nav.Item eventKey="5" href="/admin/resume">Resume</Nav.Item>
-                    <Nav.Item eventKey="6" href="/admin/blog">Blog</Nav.Item>
-                    <Nav.Item eventKey="7" href="/admin/contact">Contact</Nav.Item>
-                    <Nav.Item eventKey="8">Logout</Nav.Item>
-                </Nav>
-            </Navbar>
+            <Grid fluid>
+                <Row className="show-grid">
+                    <Col smHidden xsHidden>
+                        <Navbar appearance="default" className="default-view-navbar">
+                            <Col md={24} lg={18} lgPush={3}>
+                                <Navbar.Brand href="/">About Me</Navbar.Brand>
+                                <Nav onSelect={setActiveKey} activeKey={activeKey} pullRight>
+                                    <a><Nav.Item eventKey="0" href="#dashboard">Dashboard</Nav.Item></a>
+
+                                    <Nav.Menu title="Portfolio">
+                                        <a href="#experience"><Nav.Item eventKey="1">Experience</Nav.Item></a>
+                                        <a href="#project"><Nav.Item eventKey="2">Project</Nav.Item></a>
+                                        <a href="#content"><Nav.Item eventKey="3">Content</Nav.Item></a>
+                                        <a href="#basic-info"><Nav.Item eventKey="4">content Info</Nav.Item></a>
+                                    </Nav.Menu>
+
+                                    <Nav.Menu title="Essential">
+                                        <a href="#platform"><Nav.Item eventKey="6">Platform</Nav.Item></a>
+                                        <a href="#skill"><Nav.Item eventKey="7">Skill</Nav.Item></a>
+                                        <a href="#skill-type"><Nav.Item eventKey="8">Skill Type</Nav.Item></a>
+                                        <a href="#stack"><Nav.Item eventKey="9">Stack</Nav.Item></a>
+                                    </Nav.Menu>
+
+                                    <Nav.Menu title="Abir Hosen Ashik">
+                                        <a href="/signin"><Nav.Item eventKey="10" onClick={() => { dispatch(changeAuthorized(false)); dispatch(updateSession(undefined)) }}>Logout</Nav.Item></a>
+                                    </Nav.Menu>
+                                </Nav>
+                            </Col>
+                        </Navbar>
+                    </Col>
+                    <Col xxlHidden xlHidden lgHidden mdHidden xsHidden>
+                        <Navbar appearance="default" className="default-view-navbar">
+                            <Navbar.Brand href="/">About Me</Navbar.Brand>
+                            <Nav onSelect={setActiveKey} activeKey={activeKey} pullRight>
+                                <Nav.Menu title="Navigation">
+                                    <a href="#home"><Nav.Item eventKey="1">Home</Nav.Item></a>
+                                    <a href="#about"><Nav.Item eventKey="2">About</Nav.Item></a>
+                                    <a href="#service"><Nav.Item eventKey="3">Service</Nav.Item></a>
+                                    <a href="#portfolio"><Nav.Item eventKey="4">Portfolio</Nav.Item></a>
+                                    <a href="/signin"><Nav.Item eventKey="8" onClick={() => { dispatch(changeAuthorized(false)); dispatch(updateSession(undefined)) }}>Logout</Nav.Item></a>
+                                </Nav.Menu>
+                            </Nav>
+                        </Navbar>
+                    </Col>
+                    <Col xxlHidden xlHidden lgHidden mdHidden smHidden>
+                        <Navbar appearance="default" className="default-view-navbar">
+                            <Nav onSelect={setActiveKey} activeKey={activeKey}>
+                                <Nav.Menu title="Navigation">
+                                    <a href="#home"><Nav.Item eventKey="1">Home</Nav.Item></a>
+                                    <a href="#about"><Nav.Item eventKey="2">About</Nav.Item></a>
+                                    <a href="#service"><Nav.Item eventKey="3">Service</Nav.Item></a>
+                                    <a href="#portfolio"><Nav.Item eventKey="4">Portfolio</Nav.Item></a>
+                                    <a href="/signin"><Nav.Item eventKey="8" onClick={() => { dispatch(changeAuthorized(false)); dispatch(updateSession(undefined)) }}>Logout</Nav.Item></a>
+                                </Nav.Menu>
+                            </Nav>
+                        </Navbar>
+                    </Col>
+                </Row>
+            </Grid>
         </>
     );
 }

@@ -1,0 +1,378 @@
+// Template
+.default-template-view {
+
+    .default-template-view-header {
+        z-index: 1;
+
+        .default-view-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+
+            ul {
+                width: 100%;
+            }
+        }
+    }
+
+    #default-template-view-footer {
+        padding: 30px;
+    }
+
+    .default-template-view-content {
+        .col-container {
+            padding: 20px;
+        }
+
+        #title-head {
+            font-size: 45px;
+        }
+
+        #title-tail {
+            font-size: 45px;
+        }
+
+        .text-highlight-full {
+            font-family: sans-serif;
+            font-size: 25px;
+            padding: 0
+        }
+
+        .text-highlight-mid {
+            font-size: 20px;
+            padding: 0
+        }
+
+        #details {
+            text-align: justify;
+            padding: 20px 0;
+        }
+
+        #home {
+            padding-top: 100px;
+            padding-bottom: 40px;
+
+            #hello {
+                font-size: 27px;
+            }
+
+            #name {
+                font-size: 45px;
+            }
+
+            .profile-pic {
+                margin-left: auto;
+                margin-right: auto;
+                border-radius: 10px;
+            }
+        }
+
+        #service {
+            padding-top: 60px;
+            padding-bottom: 40px;
+        }
+
+        #about {
+            padding-top: 60px;
+            padding-bottom: 40px;
+
+            .last-row-col-container {
+                padding: 0 20px;
+            }
+
+            #sub-details {
+                text-align: justify;
+                padding: 50px 0;
+            }
+        }
+
+        #project {
+            padding-top: 60px;
+            padding-bottom: 40px;
+
+            #info-wrapper,
+            #details {
+                text-align: center;
+            }
+
+            #frame-image {
+                padding: 10px 0;
+                border-radius: 25px;
+            }
+        }
+
+        #experience {
+            padding-top: 60px;
+            padding-bottom: 40px;
+
+            #card-panel {
+                padding: 30px 0;
+            }
+        }
+
+        #content {
+            padding-top: 60px;
+            padding-bottom: 40px;
+
+            #frame-image {
+                padding: 10px;
+            }
+        }
+
+        #contact {
+            padding-top: 60px;
+            padding-bottom: 40px;
+
+            #info-wrapper,
+            #details {
+                text-align: center;
+            }
+
+            #connect-wrapper {
+                padding-top: 60px;
+            }
+
+            #contact-wrapper {
+                padding-top: 60px;
+            }
+
+            .info-title {
+                width: 80px;
+            }
+
+            .info {
+                padding: 10px 0;
+            }
+        }
+    }
+}
+
+// Dark Theme  ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme
+// Dark Theme  ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme
+// Dark Theme  ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme ----  Dark Theme
+.dark-theme {
+
+    p,
+    span,
+    label,
+    a,
+    td {
+        color: white;
+    }
+
+    .default-template-view {
+        .default-template-view-header {
+            .default-view-navbar {
+                background-color: #090d18;
+                box-shadow: 0px 8px 16px 0px #111827;
+
+                .rs-navbar-item:hover {
+                    background-color: white;
+                    color:#111827 !important;
+                }
+
+                .rs-dropdown {
+                    a:hover {
+                        background-color: white;
+                        color:#111827 !important;
+                    }
+                }
+
+                .rs-dropdown-menu {
+                    background-color: #090d18;
+                    color: white;
+
+                    li {
+                        color: white;
+                    }
+
+                    .rs-dropdown-item-active {
+                        color: black;
+                    }
+
+                    :hover {
+                        background-color: white;
+                        color:#111827 !important;
+                    }
+                }
+            }
+        }
+
+        #default-template-view-footer {
+            background-color: #090d18;
+        }
+
+        .default-template-view-content {
+
+            #title-tail {
+                color: #EAB308;
+            }
+
+            .text-highlight-full {
+                color: #1bea08;
+                font-family: sans-serif;
+            }
+
+            .text-highlight-mid {
+                color: #1bea08;
+            }
+
+            #card-view {
+                box-shadow: -10px -10px 20px 5px #404757;
+            }
+
+            #home {
+                background-color: #111827;
+
+                #hello {
+                    color: #EAB308;
+                }
+
+                #name {
+                    color: #ffffff;
+                }
+
+                .profile-pic {
+                    box-shadow: 10px 8px 16px 10px #090d18;
+                }
+            }
+
+            #service {
+                background-color: #090d18;
+            }
+
+            #about {
+                background-color: #111827;
+
+                .about-pic {
+                    box-shadow: 18px 18px 10px 10px #090d18;
+                }
+            }
+
+            #project {
+                background-color: #090d18;
+            }
+
+            #experience {
+                background-color: #111827;
+            }
+
+            #content {
+                background-color: #090d18;
+
+            }
+
+            #contact {
+                background-color: #111827;
+
+                .info-title {
+                    color: #EAB308;
+                }
+
+                .info {
+                    padding: 10px 0;
+                }
+            }
+        }
+    }
+}
+
+// Light Theme  ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme
+// Light Theme  ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme
+// Light Theme  ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme ----  Light Theme
+
+.light-theme {
+
+    p,
+    span,
+    label,
+    a,
+    td {
+        color: #182546;
+    }
+
+    .default-template-view {
+
+        .default-template-view-header {
+
+            .default-view-navbar {
+                // background-color: #090d18;
+                box-shadow: 0px 8px 16px 6px #cacaca;
+
+            }
+        }
+
+        #default-template-view-footer {
+            background-color: white;
+        }
+
+        .default-template-view-content {
+
+            #title-tail {
+                color: #0b9673;
+            }
+
+            .text-highlight-full {
+                color: #ea0808;
+                font-family: sans-serif;
+            }
+
+            .text-highlight-mid {
+                color: #ea0808;
+            }
+
+            #card-view {
+                box-shadow: -10px -10px 20px 5px #404757;
+            }
+
+            #home {
+                // background-color: #111827;
+
+                #hello {
+                    color: #08a2ea;
+                }
+
+                #name {
+                    // color: #ffffff;
+                }
+
+                .profile-pic {
+                    box-shadow: 10px 8px 16px 10px #ffffff;
+                }
+            }
+
+            #service {
+                background-color: white;
+            }
+
+            #about {
+
+                // background-color: #111827;
+                .about-pic {
+                    box-shadow: 0px 10px 20px 10px #ffffff;
+                }
+            }
+
+            #project {
+                background-color: white;
+            }
+
+            #experience {
+                // background-color: #111827;
+            }
+
+            #content {
+                background-color: white;
+            }
+
+            #contact {
+
+                // background-color: #111827;
+                .info-title {
+                    color: #047abe;
+                }
+            }
+        }
+    }
+}

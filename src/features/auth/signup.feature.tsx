@@ -4,8 +4,13 @@ import React, { useState } from "react"
 import { Container, Header, Content, Form, Button, Navbar, Panel, Input, Stack, VStack, Divider, InputGroup } from 'rsuite';
 import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
 import { FiLogIn } from "react-icons/fi"
+import { signUpNewUser } from "@/utils/supabase-apis";
+import { validateEmail } from "@/utils/common";
+import { toast } from "react-toastify";
+import { useRouter } from 'next/navigation'
 
 const Password = React.forwardRef((props, ref: React.ForwardedRef<HTMLDivElement>) => {
+
     const [visible, setVisible] = React.useState(false);
     const handleChange = () => {
         setVisible(!visible);
@@ -25,12 +30,31 @@ interface SignUpFeatureProps {
 
 export default function SignUpFeature(props: SignUpFeatureProps) {
 
+    const router = useRouter()
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
     const [confirmPassword, setConfirmPassword] = useState<string>('')
 
     const signUp = () => {
-        console.log(email, password, confirmPassword)
+        const emailValidated = validateEmail(email)
+        const matchedPass = password == confirmPassword
+        const passLength = password.length == 6
+
+        if (!emailValidated) toast.error("Invalid email!")
+        else if (!passLength) toast.error("Password length must be six!")
+        else if (!matchedPass) toast.error("Password doesn't match!")
+        else {
+            signUpNewUser(email, password).then((response) => {
+                const { data, error } = response
+                console.log("response: ", response)
+                if (error) toast.error(error?.message)
+                else if (data.session) {
+                    toast.success("Account has been created! Please wait for Admin approval.")
+                    router.push('/')
+                }
+                else toast.error("Something went wrong")
+            })
+        }
     }
 
     return (

@@ -4,9 +4,12 @@ import React, { useState } from "react"
 import { Container, Header, Content, Footer, Form, Button, Navbar, Panel, Input, Stack, VStack, Divider, InputGroup } from 'rsuite';
 import { FaEdit, FaGithub, FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
 import { toast } from "react-toastify";
-import { useDispatch } from "react-redux";
-import { changeAuthorized } from "./redux/slice";
+import { useDispatch, useSelector } from "react-redux";
+import { changeAuthorized, updateSession } from "./redux/slice";
 import { useRouter } from "next/navigation";
+import { signInWithEmail } from "@/utils/supabase-apis";
+import { Session } from "@supabase/supabase-js";
+import { RootState } from "@/utils/store";
 
 
 const Password = React.forwardRef((props, ref: React.ForwardedRef<HTMLDivElement>) => {
@@ -36,17 +39,21 @@ export default function SignInFeature(props: SignInFeatureProps) {
     const [password, setPassword] = useState<string>('')
 
     const signIn = () => {
-        if (email == "abir" && password == "admin") {
-            dispatch(changeAuthorized(true))
-            toast.success("Successfully logged in!");
-            router.push('/admin', { scroll: false })
-        } else {
-            toast.error("Wrong credential!");
-            console.log(email, password)
-        }
-    }
+        signInWithEmail(email, password).then((response) => {
+            const { data, error } = response
 
-    // const authorized = useSelector((state: RootState) => state.auth.authorized)
+            console.log(response)
+            if (error) toast.error(error.message);
+            else if (data.session) {
+                toast.success("Successfully logged in!");
+                dispatch(changeAuthorized(true))
+                dispatch(updateSession(data.session as any))
+                router.push('/admin', { scroll: false })
+            } else {
+                toast.warn("Something went wrong!")
+            }
+        })
+    }
 
     return (
         <>

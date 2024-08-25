@@ -1,0 +1,55 @@
+// Basic Layout template
+.portfolio-view-main-container {
+
+    .portfolio-view-header {
+    }
+
+    .portfolio-view-container {}
+
+    .portfolio-view-sidenav {
+        position:fixed;
+        top:0;
+        bottom: 0;
+        background-color: beige;
+    }
+
+    .portfolio-view-content {}
+
+    .portfolio-view-footer {
+        padding: 20px;
+    }
+}
+
+// Dark theme
+.dark-theme {
+    .portfolio-view-main-container {
+
+        .portfolio-view-header {}
+
+        .portfolio-view-container {}
+
+        .portfolio-view-sidenav {}
+
+        .portfolio-view-content {}
+
+        .portfolio-view-footer {
+            background-color: rgb(11, 10, 22);
+        }
+    }
+}
+
+// Light theme
+.light-theme {
+    .portfolio-view-main-container {
+
+        .portfolio-view-header {}
+
+        .portfolio-view-container {}
+
+        .portfolio-view-sidenav {}
+
+        .portfolio-view-content {}
+
+        .portfolio-view-footer {}
+    }
+}
