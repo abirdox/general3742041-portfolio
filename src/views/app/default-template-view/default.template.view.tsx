@@ -1,4 +1,6 @@
+'use client'
 
+import React, { useEffect, useState } from "react";
 import { Container, Header, Content, Footer } from 'rsuite';
 import DefaultAppHeaderNavigationComponent from '@/components/header/default.app-header-navigation.component';
 import DefaultAboutFeature from '@/features/about/default.about.feature';
@@ -10,8 +12,34 @@ import DefaultExperienceFeature from '@/features/experience/default.experience.f
 import DefaultServiceFeature from '@/features/service/default.service.feature';
 import DefaultAppFooterComponent from '@/components/footer/default.app-footer-navigation.component';
 import './style.scss'
+import { useSelector } from "react-redux";
+import { RootState } from "@/utils/store";
+import { fetchContactByUser } from "@/utils/supabase-apis";
+import { toast } from "react-toastify";
 
 export default function DefaultTemplateView() {
+
+
+    const session = useSelector((state: RootState) => state.auth.session)
+    const [loading, setLoading] = useState(true)
+    const [contactData, setContactData] = useState<any>({})
+
+    useEffect(() => {
+        fetchContact()
+    }, [])
+
+    const fetchContact = async () => {
+        fetchContactByUser(session).then((response) => {
+            const { data, error } = response
+            if (data) {
+                let contact = data[0]
+                setContactData(contact)
+            }
+            if (error) toast.error(error.message)
+            setLoading(false)
+        })
+    }
+
     return (
         <>
             <Container className='default-template-view'>
@@ -20,13 +48,13 @@ export default function DefaultTemplateView() {
                 </Header>
                 <Content className='default-template-view-content'>
                     <div id="home">
-                        <DefaultHomeFeature />
+                        <DefaultHomeFeature contactData={contactData} />
                     </div>
                     <div id="service">
                         <DefaultServiceFeature />
                     </div>
                     <div id="about">
-                        <DefaultAboutFeature />
+                        <DefaultAboutFeature contactData={contactData}/>
                     </div>
                     <div id="project">
                         <DefaultProjectFeature />
@@ -38,11 +66,11 @@ export default function DefaultTemplateView() {
                         <DefaultContentFeature />
                     </div>
                     <div id="contact">
-                        <DefaultContactFeature />
+                        <DefaultContactFeature contactData={contactData} />
                     </div>
                 </Content>
                 <Footer id="default-template-view-footer">
-                    <DefaultAppFooterComponent />
+                    <DefaultAppFooterComponent contactData={contactData} />
                 </Footer>
             </Container>
         </>

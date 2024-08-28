@@ -9,21 +9,21 @@ import { validateEmail } from "@/utils/common";
 import { toast } from "react-toastify";
 import { useRouter } from 'next/navigation'
 
-const Password = React.forwardRef((props, ref: React.ForwardedRef<HTMLDivElement>) => {
+// const Password = React.forwardRef((props, ref: React.ForwardedRef<HTMLDivElement>) => {
 
-    const [visible, setVisible] = React.useState(false);
-    const handleChange = () => {
-        setVisible(!visible);
-    };
-    return (
-        <InputGroup inside ref={ref} {...props}>
-            <Input type={visible ? 'text' : 'password'} />
-            <InputGroup.Button onClick={handleChange}>
-                {visible ? <FaRegEye /> : <FaRegEyeSlash />}
-            </InputGroup.Button>
-        </InputGroup>
-    );
-});
+//     const [visible, setVisible] = React.useState(false);
+//     const handleChange = () => {
+//         setVisible(!visible);
+//     };
+//     return (
+//         <InputGroup inside ref={ref} {...props}>
+//             <Input type={visible ? 'text' : 'password'} />
+//             <InputGroup.Button onClick={handleChange}>
+//                 {visible ? <FaRegEye /> : <FaRegEyeSlash />}
+//             </InputGroup.Button>
+//         </InputGroup>
+//     );
+// });
 
 interface SignUpFeatureProps {
 }
@@ -34,6 +34,17 @@ export default function SignUpFeature(props: SignUpFeatureProps) {
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
     const [confirmPassword, setConfirmPassword] = useState<string>('')
+
+
+    const [visibleP, setVisibleP] = React.useState(false);
+    const handleChangeP = () => {
+        setVisibleP(!visibleP);
+    }
+
+    const [visibleCP, setVisibleCP] = React.useState(false);
+    const handleChangeCP = () => {
+        setVisibleCP(!visibleCP);
+    }
 
     const signUp = () => {
         const emailValidated = validateEmail(email)
@@ -74,11 +85,26 @@ export default function SignUpFeature(props: SignUpFeatureProps) {
                             </Form.Group>
                             <Form.Group>
                                 <Form.ControlLabel>Password</Form.ControlLabel>
-                                <Form.Control name="password" accepter={Password} value={password} onChange={e => setPassword(e.target?.value)} />
+                                {/* <Form.Control name="password" accepter={Password} value={password} onChange={e => setPassword(e.target?.value)} /> */}
+
+                                <InputGroup inside>
+                                    <Input type={visibleP ? 'text' : 'password'} />
+                                    <InputGroup.Button onClick={handleChangeP}>
+                                        {visibleP ? <FaRegEye /> : <FaRegEyeSlash />}
+                                    </InputGroup.Button>
+                                </InputGroup>
                             </Form.Group>
+
                             <Form.Group>
                                 <Form.ControlLabel>Confirm Password</Form.ControlLabel>
-                                <Form.Control name="confirm-password" accepter={Password} value={confirmPassword} onChange={e => setConfirmPassword(e.target?.value)} />
+                                {/* <Form.Control name="confirm-password" accepter={Password} value={confirmPassword} onChange={e => setConfirmPassword(e.target?.value)} /> */}
+
+                                <InputGroup inside>
+                                    <Input type={visibleCP ? 'text' : 'password'} />
+                                    <InputGroup.Button onClick={handleChangeCP}>
+                                        {visibleCP ? <FaRegEye /> : <FaRegEyeSlash />}
+                                    </InputGroup.Button>
+                                </InputGroup>
                             </Form.Group>
 
                             <VStack spacing={10}>

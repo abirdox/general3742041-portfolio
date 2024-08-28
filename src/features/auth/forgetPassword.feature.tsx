@@ -8,26 +8,26 @@ import { FiLogIn } from "react-icons/fi"
 import { BsFillSendFill } from "react-icons/bs"
 
 
-const SendOTP = React.forwardRef((props, ref: React.ForwardedRef<HTMLDivElement>) => {
-    const [send, setSend] = React.useState(false);
-    const handleChange = () => {
-        setSend(!send);
-    };
-    return (
-        <InputGroup inside ref={ref} {...props}>
-            <Input type='text'/>
-            <InputGroup.Button onClick={handleChange}>
-                {send ? <FaHourglassHalf /> : <BsFillSendFill />}
-            </InputGroup.Button>
-        </InputGroup>
-    );
-});
+// const SendOTP = React.forwardRef((props, ref: any) => {
+//     const [send, setSend] = React.useState(false);
+//     const handleChange = () => {
+//         setSend(!send);
+//     };
+//     return (
+        
+//     );
+// });
 
 interface ForgetPasswordFeatureProps {
 
 }
 
 export default function ForgetPasswordFeature(props: ForgetPasswordFeatureProps) {
+    
+    const [send, setSend] = React.useState(false);
+    const handleChange = () => {
+        setSend(!send);
+    };
 
     return (
         <>
@@ -43,7 +43,13 @@ export default function ForgetPasswordFeature(props: ForgetPasswordFeatureProps)
                             <Form fluid>
                                 <Form.Group>
                                     <Form.ControlLabel>Email address</Form.ControlLabel>
-                                    <Form.Control name="email" accepter={SendOTP} />
+                                    {/* <Form.Control name="email" accepter={SendOTP} /> */}
+                                    <InputGroup inside>
+                                        <Input type='text' />
+                                        <InputGroup.Button onClick={handleChange}>
+                                            {send ? <FaHourglassHalf /> : <BsFillSendFill />}
+                                        </InputGroup.Button>
+                                    </InputGroup>
                                     <Form.HelpText>1m 32s</Form.HelpText>
                                 </Form.Group>
                                 <Form.Group>

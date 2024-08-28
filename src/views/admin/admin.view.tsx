@@ -1,7 +1,10 @@
 'use client'
 
 import AdminContactFeature from '@/features/contact/admin.contact.feature';
-import DefaultBasicHomeFeature from '@/features/home/default.home.feature';
+import AdminContentFeature from '@/features/content/admin.content.feature';
+import AdminDashboardFeature from '@/features/dashboard/admin.dashboard.feature';
+import AdminExperienceFeature from '@/features/experience/admin.experience.feature';
+import AdminProjectFeature from '@/features/project/admin.project.feature';
 import { usePathname, useParams } from 'next/navigation'
 import { ReactNode, useEffect, useState } from 'react';
 
@@ -13,15 +16,19 @@ export default function AdminView() {
     setHash(window.location.hash)
   });
 
-  if (hash == '') return <DefaultBasicHomeFeature />
-  else if (hash == '#dashboard') return <DefaultBasicHomeFeature />
-  else if (hash == '#experience') return <DefaultBasicHomeFeature />
-  else if (hash == '#project') return <DefaultBasicHomeFeature />
-  else if (hash == '#content') return <DefaultBasicHomeFeature />
-  else if (hash == '#basic-info') return <DefaultBasicHomeFeature />
-  else if (hash == '#platform') return <DefaultBasicHomeFeature />
-  else if (hash == '#skill') return <DefaultBasicHomeFeature />
-  else if (hash == '#skill-type') return <DefaultBasicHomeFeature />
-  else if (hash == '#stack') return <DefaultBasicHomeFeature />
-  else return <DefaultBasicHomeFeature />
+  useEffect(() => {
+    setHash(window.location.hash)
+  }, [window.location.hash])
+
+  if (hash == '') return <AdminDashboardFeature />
+  else if (hash == '#dashboard') return <AdminDashboardFeature />
+  else if (hash == '#experience') return <AdminExperienceFeature />
+  else if (hash == '#project') return <AdminProjectFeature />
+  else if (hash == '#content') return <AdminContentFeature />
+  else if (hash == '#contact') return <AdminContactFeature />
+  else if (hash == '#platform') return <AdminDashboardFeature />
+  else if (hash == '#skill') return <AdminDashboardFeature />
+  else if (hash == '#skill-type') return <AdminDashboardFeature />
+  else if (hash == '#stack') return <AdminDashboardFeature />
+  else return <AdminDashboardFeature />
 }

@@ -16,13 +16,11 @@ export default function RootLayout({ children, }: Readonly<{ children: React.Rea
   return (
     <html lang="en">
       <body className={inter.className}>
-        <CustomProvider>
-          <StoreProvider>
-            <DefaultWrapper>
-              {children}
-            </DefaultWrapper>
-          </StoreProvider>
-        </CustomProvider>
+        <StoreProvider>
+          <DefaultWrapper>
+            {children}
+          </DefaultWrapper>
+        </StoreProvider>
       </body>
     </html>
   );

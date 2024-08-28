@@ -1,6 +1,6 @@
 import { Col, Grid, Row } from "rsuite";
 
-export default function DefaultcontentContentFeature() {
+export default function DefaultContentFeature() {
     return (
         <>
             <div>

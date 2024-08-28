@@ -12,20 +12,20 @@ import { Session } from "@supabase/supabase-js";
 import { RootState } from "@/utils/store";
 
 
-const Password = React.forwardRef((props, ref: React.ForwardedRef<HTMLDivElement>) => {
-    const [visible, setVisible] = React.useState(false);
-    const handleChange = () => {
-        setVisible(!visible);
-    };
-    return (
-        <InputGroup inside ref={ref} {...props}>
-            <Input type={visible ? 'text' : 'password'} />
-            <InputGroup.Button onClick={handleChange}>
-                {visible ? <FaRegEye /> : <FaRegEyeSlash />}
-            </InputGroup.Button>
-        </InputGroup>
-    );
-});
+// const Password = React.forwardRef((props, ref: React.ForwardedRef<HTMLDivElement>) => {
+//     const [visible, setVisible] = React.useState(false);
+//     const handleChange = () => {
+//         setVisible(!visible);
+//     };
+//     return (
+//         <InputGroup inside ref={ref} {...props}>
+//             <Input type={visible ? 'text' : 'password'} />
+//             <InputGroup.Button onClick={handleChange}>
+//                 {visible ? <FaRegEye /> : <FaRegEyeSlash />}
+//             </InputGroup.Button>
+//         </InputGroup>
+//     );
+// });
 
 interface SignInFeatureProps {
 
@@ -37,6 +37,11 @@ export default function SignInFeature(props: SignInFeatureProps) {
     const dispatch = useDispatch();
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
+
+    const [visible, setVisible] = React.useState(false);
+    const handleChange = () => {
+        setVisible(!visible);
+    };
 
     const signIn = () => {
         signInWithEmail(email, password).then((response) => {
@@ -73,7 +78,13 @@ export default function SignInFeature(props: SignInFeatureProps) {
                                 </Form.Group>
                                 <Form.Group>
                                     <Form.ControlLabel>Password</Form.ControlLabel>
-                                    <Form.Control name="password" accepter={Password} value={password} onChange={e => setPassword(e.target?.value)} />
+
+                                    <InputGroup inside>
+                                        <Input type={visible ? 'text' : 'password'} />
+                                        <InputGroup.Button onClick={handleChange}>
+                                            {visible ? <FaRegEye /> : <FaRegEyeSlash />}
+                                        </InputGroup.Button>
+                                    </InputGroup>
                                 </Form.Group>
 
                                 <VStack spacing={10}>

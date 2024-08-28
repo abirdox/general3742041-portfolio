@@ -1,6 +1,8 @@
+import { storage_base_path } from "@/utils/config";
 import { Col, Grid, Row } from "rsuite";
 
-export default function DefaultcontentAboutFeature() {
+export default function DefaultAboutFeature(props: any) {
+    const { contactData } = props
     return (
         <>
             <Grid fluid>
@@ -9,7 +11,7 @@ export default function DefaultcontentAboutFeature() {
                         <Row className="show-grid">
                             <Col xs={24} className="col-container">
                                 <Col xsHidden smHidden md={10} >
-                                    <img className="about-pic" src="https://mxlforyqwytpxdqsujqd.supabase.co/storage/v1/object/public/public_bucket/about.png" alt="Paris" />
+                                    <img className="about-pic" src={storage_base_path + contactData?.about_me_image_url} alt="Paris" />
                                 </Col>
                                 <Col xs={24} sm={24} md={12} mdPush={1}>
                                         <span id="title-head">About</span> <span id="title-tail">Me</span>
@@ -21,7 +23,7 @@ export default function DefaultcontentAboutFeature() {
                                         </p>
                                 </Col>
                                 <Col xs={24} sm={24} mdHidden lgHidden xlHidden xxlHidden >
-                                    <img src="https://mxlforyqwytpxdqsujqd.supabase.co/storage/v1/object/public/public_bucket/about.png" alt="Paris" />
+                                    <img src={storage_base_path + contactData?.about_me_image_url} alt="Paris" />
                                 </Col>
                             </Col>
                         </Row>

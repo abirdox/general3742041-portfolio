@@ -1,11 +1,17 @@
 'use client'
 
-import React from "react";
+import { RootState } from "@/utils/store";
+import { fetchContactByUser } from "@/utils/supabase-apis";
+import React, { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
 import { Col, Grid, Row, Form, ButtonToolbar, Button, Input } from "rsuite";
 
-const Textarea = React.forwardRef((props, ref: any) => <Input {...props} rows={5} as="textarea" ref={ref} />);
+// const Textarea = React.forwardRef((props, ref: any) => <Input {...props} rows={5} as="textarea" ref={ref} />);
 
-export default function DefaultcontentContactFeature() {
+export default function DefaultContactFeature(props: any) {
+    const { contactData } = props
+
     return (
         <>
             <div>
@@ -31,7 +37,8 @@ export default function DefaultcontentContactFeature() {
                                         </Form.Group>
                                         <Form.Group controlId="textarea">
                                             <Form.ControlLabel>Message</Form.ControlLabel>
-                                            <Form.Control name="textarea" accepter={Textarea} />
+                                            {/* <Form.Control name="textarea" accepter={Textarea} /> */}
+                                            <Input name="textarea" rows={5} as="textarea" />
                                         </Form.Group>
                                         <Form.Group>
                                             <ButtonToolbar>
@@ -46,19 +53,19 @@ export default function DefaultcontentContactFeature() {
                                             <tbody>
                                                 <tr>
                                                     <td className="info-title">Address _ </td>
-                                                    <td className="info"> 23 S 80 Road, Benedict,ne, 68316 United States</td>
+                                                    <td className="info"> {contactData?.second_address}, {contactData?.first_address}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="info-title">Phone _ </td>
-                                                    <td className="info"> +88 013239 87404</td>
+                                                    <td className="info"> {contactData?.phone?.slice(0, 3)} {contactData?.phone?.slice(3, 9)} {contactData?.phone?.slice(9, 14)}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="info-title">E mail _ </td>
-                                                    <td className="info">abir71.hosen@gmail.com</td>
+                                                    <td className="info"> {contactData?.email}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="info-title">Website _ </td>
-                                                    <td className="info">abir71.com</td>
+                                                    <td className="info"> {contactData?.website}</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -73,7 +80,9 @@ export default function DefaultcontentContactFeature() {
                                         </Form.Group>
                                         <Form.Group controlId="textarea">
                                             <Form.ControlLabel>Message</Form.ControlLabel>
-                                            <Form.Control name="textarea" accepter={Textarea} />
+                                            {/* <Form.Control name="textarea" accepter={Textarea} /> */}
+                                            <Input name="textarea" rows={5} as="textarea" />
+
                                         </Form.Group>
                                         <Form.Group>
                                             <ButtonToolbar>
