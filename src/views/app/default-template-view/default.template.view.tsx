@@ -14,7 +14,7 @@ import DefaultAppFooterComponent from '@/components/footer/default.app-footer-na
 import './style.scss'
 import { useSelector } from "react-redux";
 import { RootState } from "@/utils/store";
-import { fetchContactByUser } from "@/utils/supabase-apis";
+import { fetchContactByUser, fetchContacts } from "@/utils/supabase-apis";
 import { toast } from "react-toastify";
 
 export default function DefaultTemplateView() {
@@ -29,7 +29,7 @@ export default function DefaultTemplateView() {
     }, [])
 
     const fetchContact = async () => {
-        fetchContactByUser(session).then((response) => {
+        fetchContacts().then((response) => {
             const { data, error } = response
             if (data) {
                 let contact = data[0]

@@ -20,6 +20,10 @@ export async function resetPasswordForEmail(email: string) {
 }
 
 // Contact
+export async function fetchContacts() {
+    return await supabase.from('contact').select()
+}
+
 export async function fetchContactByUser(session?: Session) {
     return await supabase.from('contact').select().eq('user_id', session?.user.id)
 }
@@ -33,6 +37,10 @@ export async function updateContactByUser(contact: any, id: string, session?: Se
 }
 
 // Experience
+export async function fetchAllExperiences() {
+    return await supabase.from('experience').select().order('start_date', { ascending: false })
+}
+
 export async function fetchExperiencesByUser(session?: Session) {
     return await supabase.from('experience').select().eq('user_id', session?.user.id).order('start_date', { ascending: false })
 }
@@ -47,6 +55,27 @@ export async function updateExperienceByUser(experience: any, id: string, sessio
 
 export async function deleteExperienceByUser(id: string, session?: Session) {
     return await supabase.from('experience').delete().eq('user_id', session?.user.id).eq('id', id).select()
+}
+
+// Service
+export async function fetchAllServices() {
+    return await supabase.from('service').select().order('level', { ascending: false })
+}
+
+export async function fetchServicesByUser(session?: Session) {
+    return await supabase.from('service').select().eq('user_id', session?.user.id).order('level', { ascending: false })
+}
+
+export async function createServiceByUser(service: any, session?: Session) {
+    return await supabase.from('service').insert(service)
+}
+
+export async function updateServiceByUser(service: any, id: string, session?: Session) {
+    return await supabase.from('service').update(service).eq('user_id', session?.user.id).eq('id', id).select()
+}
+
+export async function deleteServiceByUser(id: string, session?: Session) {
+    return await supabase.from('service').delete().eq('user_id', session?.user.id).eq('id', id).select()
 }
 
 // Storage

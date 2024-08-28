@@ -25,9 +25,10 @@ export default function AdminHeaderNavigationComponent() {
 
                                     <Nav.Menu title="Portfolio">
                                         <a href="#experience"><Nav.Item eventKey="1" href="#experience">Experience</Nav.Item></a>
-                                        <a href="#project"><Nav.Item eventKey="2" href="#project">Project</Nav.Item></a>
-                                        <a href="#content"><Nav.Item eventKey="3" href="#content">Content</Nav.Item></a>
-                                        <a href="#contact"><Nav.Item eventKey="4" href="#contact">Contact</Nav.Item></a>
+                                        <a href="#service"><Nav.Item eventKey="2" href="#service">Service</Nav.Item></a>
+                                        <a href="#project"><Nav.Item eventKey="3" href="#project">Project</Nav.Item></a>
+                                        <a href="#content"><Nav.Item eventKey="4" href="#content">Content</Nav.Item></a>
+                                        <a href="#contact"><Nav.Item eventKey="5" href="#contact">Contact</Nav.Item></a>
                                     </Nav.Menu>
 
                                     <Nav.Menu title="Essential">
@@ -53,9 +54,10 @@ export default function AdminHeaderNavigationComponent() {
 
                                     <Nav.Menu title="Portfolio">
                                         <a href="#experience"><Nav.Item eventKey="1" href="#experience">Experience</Nav.Item></a>
-                                        <a href="#project"><Nav.Item eventKey="2" href="#project">Project</Nav.Item></a>
-                                        <a href="#content"><Nav.Item eventKey="3" href="#content">Content</Nav.Item></a>
-                                        <a href="#contact"><Nav.Item eventKey="4" href="#contact">Contact</Nav.Item></a>
+                                        <a href="#service"><Nav.Item eventKey="2" href="#service">Service</Nav.Item></a>
+                                        <a href="#project"><Nav.Item eventKey="3" href="#project">Project</Nav.Item></a>
+                                        <a href="#content"><Nav.Item eventKey="4" href="#content">Content</Nav.Item></a>
+                                        <a href="#contact"><Nav.Item eventKey="5" href="#contact">Contact</Nav.Item></a>
                                     </Nav.Menu>
 
                                     <Nav.Menu title="Essential">
@@ -80,9 +82,10 @@ export default function AdminHeaderNavigationComponent() {
 
                                     <Nav.Menu title="Portfolio">
                                         <a href="#experience"><Nav.Item eventKey="1" href="#experience">Experience</Nav.Item></a>
-                                        <a href="#project"><Nav.Item eventKey="2" href="#project">Project</Nav.Item></a>
-                                        <a href="#content"><Nav.Item eventKey="3" href="#content">Content</Nav.Item></a>
-                                        <a href="#contact"><Nav.Item eventKey="4" href="#contact">Contact</Nav.Item></a>
+                                        <a href="#service"><Nav.Item eventKey="2" href="#service">Service</Nav.Item></a>
+                                        <a href="#project"><Nav.Item eventKey="3" href="#project">Project</Nav.Item></a>
+                                        <a href="#content"><Nav.Item eventKey="4" href="#content">Content</Nav.Item></a>
+                                        <a href="#contact"><Nav.Item eventKey="5" href="#contact">Contact</Nav.Item></a>
                                     </Nav.Menu>
 
                                     <Nav.Menu title="Essential">

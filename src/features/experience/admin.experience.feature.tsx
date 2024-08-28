@@ -62,7 +62,7 @@ export default function AdminExperienceFeature() {
         fetchExperiencesByUser(session).then((response) => {
             const { data, error } = response
             if (data) {
-                let experiences = data//?.map(exp => { return { ...exp, start_date: new Date(exp.start_date), end_date: new Date(exp.end_date) } })
+                let experiences = data
                 setExperiencesData(experiences)
             }
             if (error) toast.error(error.message)

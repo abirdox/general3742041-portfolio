@@ -1,14 +1,39 @@
 'use client'
 
+import ExperienceCard from "@/components/card/experience.card.component";
+import { RootState } from "@/utils/store";
+import { fetchAllExperiences, fetchExperiencesByUser } from "@/utils/supabase-apis";
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
 import { Panel, Placeholder, Col, Grid, Row, PanelProps } from "rsuite";
 
-const Card = (props: PanelProps) => (
-    <Panel {...props} bordered header="Card title" id="card-view">
-        <Placeholder.Paragraph />
-    </Panel>
-);
 
 export default function DefaultcontentExperienceFeature() {
+    
+    const session = useSelector((state: RootState) => state.auth.session)
+    const [loading, setLoading] = useState(true)
+    const [edit, setEdit] = useState(false)
+    const [create, setCreate] = useState(false)
+    const [view, setView] = useState(false)
+    const [experiencesData, setExperiencesData] = useState<any[]>([])
+    
+    useEffect(() => {
+        fetchExperiences()
+    }, [])
+
+    const fetchExperiences = async () => {
+        fetchAllExperiences().then((response) => {
+            const { data, error } = response
+            if (data) {
+                let experiences = data
+                setExperiencesData(experiences)
+            }
+            if (error) toast.error(error.message)
+            setLoading(false)
+        })
+    }
+
     return (
         <>
             <Grid fluid>
@@ -28,18 +53,18 @@ export default function DefaultcontentExperienceFeature() {
                             </Col>
                         </Row>
                         <Row className="show-grid" id="card-panel">
-                            <Col xs={12} lg={6} className="col-container">
-                                <Card />
-                            </Col>
-                            <Col xs={12} lg={6} className="col-container">
-                                <Card />
-                            </Col>
-                            <Col xs={12} lg={6} className="col-container">
-                                <Card />
-                            </Col>
-                            <Col xs={12} lg={6} className="col-container">
-                                <Card />
-                            </Col>
+                            {
+                                experiencesData.length ? experiencesData?.map(experience => {
+                                    return (
+                                        <Col xs={24} sm={12} lg={8} xl={6} className="col-container">
+                                            <ExperienceCard onClick={() => {
+                                                
+                                            }} data={experience} />
+                                        </Col>
+                                    )
+                                }) :
+                                    'No Experience added!'
+                            }
                         </Row>
                     </Col>
                 </Row>

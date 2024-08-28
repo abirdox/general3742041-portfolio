@@ -1,5 +1,9 @@
 'use client'
 
+import ServiceCard from "@/components/card/service.card.component";
+import { fetchAllServices } from "@/utils/supabase-apis";
+import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 import { Panel, Placeholder, Col, Grid, Row, PanelProps } from "rsuite";
 
 const Card = (props: PanelProps) => (
@@ -8,7 +12,28 @@ const Card = (props: PanelProps) => (
     </Panel>
 );
 
-export default function DefaultcontentServiceFeature() {
+export default function DefaultServiceFeature() {
+
+
+    const [loading, setLoading] = useState(true)
+    const [servicesData, setServicesData] = useState<any[]>([])
+
+    useEffect(() => {
+        fetchServices()
+    }, [])
+
+    const fetchServices = async () => {
+        fetchAllServices().then((response) => {
+            const { data, error } = response
+            if (data) {
+                let experiences = data
+                setServicesData(experiences)
+            }
+            if (error) toast.error(error.message)
+            setLoading(false)
+        })
+    }
+
     return (
         <>
             <div>
@@ -30,19 +55,20 @@ export default function DefaultcontentServiceFeature() {
                         </Col>
                     </Row>
                     <Row className="show-grid" id="card-panel">
+
                         <Col md={24} lg={18} lgPush={3} >
-                            <Col xs={12} sm={12} md={6} className="col-container">
-                                <Card />
-                            </Col>
-                            <Col xs={12} sm={12} md={6} className="col-container">
-                                <Card />
-                            </Col>
-                            <Col xs={12} sm={12} md={6} className="col-container">
-                                <Card />
-                            </Col>
-                            <Col xs={12} sm={12} md={6} className="col-container">
-                                <Card />
-                            </Col>
+                            {
+                                servicesData.length ? servicesData?.map(experience => {
+                                    return (
+                                        <Col xs={24} sm={12} lg={8} xl={6} className="col-container">
+                                            <ServiceCard onClick={() => {
+
+                                            }} data={experience} />
+                                        </Col>
+                                    )
+                                }) :
+                                    'No service added!'
+                            }
                         </Col>
                     </Row>
                 </Grid>
