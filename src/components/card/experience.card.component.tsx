@@ -24,7 +24,7 @@ const ExperienceCard = (props: any) => {
                     <Col><PageEndIcon color="red" /></Col>
                     <Col>{props?.data?.start_date}</Col>
                 </Row>
-                <Row className='sub-info'>
+                <Row className='sub-info' >
                     <Col><PageTopIcon color="red" /></Col>
                     <Col>{props?.data?.end_date ?? 'Continuing'}</Col>
                 </Row>

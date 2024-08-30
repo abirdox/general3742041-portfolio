@@ -1,6 +1,39 @@
-import { Col, Grid, Row } from "rsuite";
+
+import ExperienceCard from "@/components/card/experience.card.component";
+import ContentCard from "@/components/card/content.card.component";
+import { RootState } from "@/utils/store";
+import { fetchAllExperiences, fetchExperiencesByUser } from "@/utils/supabase-apis";
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
+import { Panel, Placeholder, Col, Grid, Row, PanelProps } from "rsuite";
+
 
 export default function DefaultContentFeature() {
+    
+    const session = useSelector((state: RootState) => state.auth.session)
+    const [loading, setLoading] = useState(true)
+    const [edit, setEdit] = useState(false)
+    const [create, setCreate] = useState(false)
+    const [view, setView] = useState(false)
+    const [experiencesData, setExperiencesData] = useState<any[]>([])
+    
+    useEffect(() => {
+        fetchExperiences()
+    }, [])
+
+    const fetchExperiences = async () => {
+        fetchAllExperiences().then((response) => {
+            const { data, error } = response
+            if (data) {
+                let experiences = data
+                setExperiencesData(experiences)
+            }
+            if (error) toast.error(error.message)
+            setLoading(false)
+        })
+    }
+
     return (
         <>
             <div>
@@ -18,40 +51,20 @@ export default function DefaultContentFeature() {
                                 </Col>
                             </Row>
                             <Row className="show-grid">
-                                <Col className="col-container">
-                                    <Col xs={12} md={6} >
-                                        <Row>
-                                            <img id="frame-image" src="https://templates.mediamodifier.com/61acb5936451927b13b9ee41/sport-now--newspaper-cover-template.jpg" alt="Paris" />
-                                        </Row>
-                                        <Row>
-                                            <img id="frame-image" src="https://templates.mediamodifier.com/61acb5936451927b13b9ee41/sport-now--newspaper-cover-template.jpg" alt="Paris" />
-                                        </Row>
-                                    </Col>
-                                    <Col xs={12} md={6} >
-                                        <Row>
-                                            <img id="frame-image" src="https://templates.mediamodifier.com/61acb5936451927b13b9ee41/sport-now--newspaper-cover-template.jpg" alt="Paris" />
-                                        </Row>
-                                        <Row>
-                                            <img id="frame-image" src="https://templates.mediamodifier.com/61acb5936451927b13b9ee41/sport-now--newspaper-cover-template.jpg" alt="Paris" />
-                                        </Row>
-                                    </Col>
-                                    <Col xs={12} md={6} >
-                                        <Row>
-                                            <img id="frame-image" src="https://templates.mediamodifier.com/61acb5936451927b13b9ee41/sport-now--newspaper-cover-template.jpg" alt="Paris" />
-                                        </Row>
-                                        <Row>
-                                            <img id="frame-image" src="https://templates.mediamodifier.com/61acb5936451927b13b9ee41/sport-now--newspaper-cover-template.jpg" alt="Paris" />
-                                        </Row>
-                                    </Col>
-                                    <Col xs={12} md={6} >
-                                        <Row>
-                                            <img id="frame-image" src="https://templates.mediamodifier.com/61acb5936451927b13b9ee41/sport-now--newspaper-cover-template.jpg" alt="Paris" />
-                                        </Row>
-                                        <Row>
-                                            <img id="frame-image" src="https://templates.mediamodifier.com/61acb5936451927b13b9ee41/sport-now--newspaper-cover-template.jpg" alt="Paris" />
-                                        </Row>
-                                    </Col>
-                                </Col>
+                            {
+                                experiencesData.length ? experiencesData?.map(experience => {
+                                    return (
+                                        <Col xs={24} sm={12} md={8}  className="col-container">
+                                            <ContentCard onClick={() => {
+                                                
+                                            }} data={experience} />
+                                            {/* <img id="frame-image" src="https://templates.mediamodifier.com/61acb5936451927b13b9ee41/sport-now--newspaper-cover-template.jpg" alt="Paris" /> */}
+
+                                        </Col>
+                                    )
+                                }) :
+                                    'No Experience added!'
+                            }
                             </Row>
                         </Col>
                     </Row>

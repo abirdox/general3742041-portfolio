@@ -1,6 +1,43 @@
+import ProjectCard from "@/components/card/project.card.component";
 import { Col, Grid, Row } from "rsuite";
 
+import ExperienceCard from "@/components/card/experience.card.component";
+import { RootState } from "@/utils/store";
+import { fetchAllExperiences, fetchExperiencesByUser } from "@/utils/supabase-apis";
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
+import { Panel, Placeholder,  PanelProps } from "rsuite";
+
+
+
 export default function DefaultcontentProjectFeature() {
+
+
+    
+    const session = useSelector((state: RootState) => state.auth.session)
+    const [loading, setLoading] = useState(true)
+    const [edit, setEdit] = useState(false)
+    const [create, setCreate] = useState(false)
+    const [view, setView] = useState(false)
+    const [experiencesData, setExperiencesData] = useState<any[]>([])
+    
+    useEffect(() => {
+        fetchExperiences()
+    }, [])
+
+    const fetchExperiences = async () => {
+        fetchAllExperiences().then((response) => {
+            const { data, error } = response
+            if (data) {
+                let experiences = data
+                setExperiencesData(experiences)
+            }
+            if (error) toast.error(error.message)
+            setLoading(false)
+        })
+    }
+
     return (
         <>
             <div>
@@ -22,7 +59,22 @@ export default function DefaultcontentProjectFeature() {
                                 </Col>
                             </Row>
                             <Row className="show-grid">
-                                <Col xs={24} sm={12} md={12} lg={12} xl={12} xxl={12} className="col-container">
+                            {
+                                experiencesData.length ? experiencesData?.map(experience => {
+                                    return (
+                                        <Col xs={24} sm={12} lg={8} xxl={6} className="col-container">
+                                            <ProjectCard onClick={() => {
+                                                
+                                            }} data={experience} />
+                                        </Col>
+                                    )
+                                }) :
+                                    'No Experience added!'
+                            }
+                            
+                                {/* <Col xs={24} sm={12} md={12} lg={12} xl={12} xxl={12} className="col-container">
+                                    
+                                <ProjectCard/>
                                     <img id="frame-image" src="https://cdn.pixabay.com/photo/2023/06/16/15/10/city-8068201_1280.jpg" alt="Paris" />
                                 </Col>
                                 <Col xs={12} sm={6} md={6} lg={6} xl={6} xxl={6} className="col-container">
@@ -38,9 +90,10 @@ export default function DefaultcontentProjectFeature() {
                                         <img id="frame-image" src="https://cdn.pixabay.com/photo/2023/06/16/15/10/city-8068201_1280.jpg" alt="Paris" />
                                     </Row>
                                     <Row>
+                                    <ProjectCard/>
                                         <img id="frame-image" src="https://cdn.pixabay.com/photo/2023/06/16/15/10/city-8068201_1280.jpg" alt="Paris" />
                                     </Row>
-                                </Col>
+                                </Col> */}
                             </Row>
                         </Col>
                     </Row>
