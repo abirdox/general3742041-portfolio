@@ -1,37 +1,47 @@
-import ProjectCard from "@/components/card/project.card.component";
-import { Col, Grid, Row } from "rsuite";
+'use client'
 
 import ExperienceCard from "@/components/card/experience.card.component";
-import { RootState } from "@/utils/store";
-import { fetchAllExperiences, fetchExperiencesByUser } from "@/utils/supabase-apis";
-import { useEffect, useState } from "react";
+import { fetchAllExperiences, fetchAllProjects, fetchExperiencesByUser } from "@/utils/supabase-apis";
+
+
+import React, { useEffect, useState } from "react";
+import { Form, ButtonToolbar, Button, Grid, Row, Col, IconButton, Uploader, Message, Loader, useToaster, Panel, Placeholder, PanelProps, DatePicker, Text, InputNumber, Input } from 'rsuite';
+import EditIcon from '@rsuite/icons/Edit';
+import VisibleIcon from '@rsuite/icons/Visible';
+import PlusIcon from '@rsuite/icons/Plus';
+import { createProjectByUser, fetchProjectsByUser, removeFiles, updateProjectByUser } from "@/utils/supabase-apis";
 import { useSelector } from "react-redux";
+import { RootState } from "@/utils/store";
 import { toast } from "react-toastify";
-import { Panel, Placeholder,  PanelProps } from "rsuite";
+import AvatarIcon from '@rsuite/icons/legacy/Avatar';
+import { storage_base_path } from "@/utils/config";
+import ProjectCard from "@/components/card/project.card.component";
+
+function previewFile(file: any, callback: (value: any) => any) {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+        callback(reader.result);
+    };
+    reader.readAsDataURL(file);
+}
 
 
+export default function DefaultProjectFeature() {
 
-export default function DefaultcontentProjectFeature() {
-
-
-    
-    const session = useSelector((state: RootState) => state.auth.session)
     const [loading, setLoading] = useState(true)
-    const [edit, setEdit] = useState(false)
-    const [create, setCreate] = useState(false)
-    const [view, setView] = useState(false)
-    const [experiencesData, setExperiencesData] = useState<any[]>([])
-    
+    const [projectsData, setProjectsData] = useState<any[]>([])
+
+
     useEffect(() => {
-        fetchExperiences()
+        fetchProjects()
     }, [])
 
-    const fetchExperiences = async () => {
-        fetchAllExperiences().then((response) => {
+    const fetchProjects = async () => {
+        fetchAllProjects().then((response) => {
             const { data, error } = response
             if (data) {
-                let experiences = data
-                setExperiencesData(experiences)
+                let projects = data
+                setProjectsData(projects)
             }
             if (error) toast.error(error.message)
             setLoading(false)
@@ -59,41 +69,17 @@ export default function DefaultcontentProjectFeature() {
                                 </Col>
                             </Row>
                             <Row className="show-grid">
-                            {
-                                experiencesData.length ? experiencesData?.map(experience => {
-                                    return (
-                                        <Col xs={24} sm={12} lg={8} xxl={6} className="col-container">
-                                            <ProjectCard onClick={() => {
-                                                
-                                            }} data={experience} />
-                                        </Col>
-                                    )
-                                }) :
-                                    'No Experience added!'
-                            }
-                            
-                                {/* <Col xs={24} sm={12} md={12} lg={12} xl={12} xxl={12} className="col-container">
-                                    
-                                <ProjectCard/>
-                                    <img id="frame-image" src="https://cdn.pixabay.com/photo/2023/06/16/15/10/city-8068201_1280.jpg" alt="Paris" />
-                                </Col>
-                                <Col xs={12} sm={6} md={6} lg={6} xl={6} xxl={6} className="col-container">
-                                    <Row>
-                                        <img id="frame-image" src="https://cdn.pixabay.com/photo/2023/06/16/15/10/city-8068201_1280.jpg" alt="Paris" />
-                                    </Row>
-                                    <Row>
-                                        <img id="frame-image" src="https://cdn.pixabay.com/photo/2023/06/16/15/10/city-8068201_1280.jpg" alt="Paris" />
-                                    </Row>
-                                </Col>
-                                <Col xs={12} sm={6} md={6} lg={6} xl={6} xxl={6} className="col-container">
-                                    <Row>
-                                        <img id="frame-image" src="https://cdn.pixabay.com/photo/2023/06/16/15/10/city-8068201_1280.jpg" alt="Paris" />
-                                    </Row>
-                                    <Row>
-                                    <ProjectCard/>
-                                        <img id="frame-image" src="https://cdn.pixabay.com/photo/2023/06/16/15/10/city-8068201_1280.jpg" alt="Paris" />
-                                    </Row>
-                                </Col> */}
+                                {
+                                    projectsData.length ? projectsData?.map(project => {
+                                        return (
+                                            <Col xs={24} sm={12} lg={8} xl={6} className="col-container">
+                                                <ProjectCard onClick={() => {
+                                                }} data={project} />
+                                            </Col>
+                                        )
+                                    }) :
+                                        'No Project added!'
+                                }
                             </Row>
                         </Col>
                     </Row>

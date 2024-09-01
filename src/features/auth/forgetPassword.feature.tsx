@@ -6,6 +6,7 @@ import { Container, Header, Content, Footer, Form, Button, Navbar, Panel, Input,
 import { FaGithub, FaHourglassEnd, FaHourglassHalf, FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
 import { FiLogIn } from "react-icons/fi"
 import { BsFillSendFill } from "react-icons/bs"
+import { supabase } from "@/utils/config";
 
 
 // const SendOTP = React.forwardRef((props, ref: any) => {
@@ -14,7 +15,7 @@ import { BsFillSendFill } from "react-icons/bs"
 //         setSend(!send);
 //     };
 //     return (
-        
+
 //     );
 // });
 
@@ -23,11 +24,25 @@ interface ForgetPasswordFeatureProps {
 }
 
 export default function ForgetPasswordFeature(props: ForgetPasswordFeatureProps) {
-    
+
     const [send, setSend] = React.useState(false);
+    const [email, setEmail] = React.useState<any>('');
     const handleChange = () => {
         setSend(!send);
     };
+
+    const forgetPassword = () => {
+        console.log(email)
+    }
+
+    const submit = async () => {
+        console.log("Submitted")
+        const { data, error } = await supabase.auth.updateUser({
+            password: 'aadmin',
+          })
+        console.log(data, error)
+
+    }
 
     return (
         <>
@@ -45,9 +60,9 @@ export default function ForgetPasswordFeature(props: ForgetPasswordFeatureProps)
                                     <Form.ControlLabel>Email address</Form.ControlLabel>
                                     {/* <Form.Control name="email" accepter={SendOTP} /> */}
                                     <InputGroup inside>
-                                        <Input type='text' />
+                                        <Input type='text' value={email} onChange={(v) => setEmail(v)} />
                                         <InputGroup.Button onClick={handleChange}>
-                                            {send ? <FaHourglassHalf /> : <BsFillSendFill />}
+                                            {send ? <FaHourglassHalf /> : <BsFillSendFill onClick={forgetPassword} />}
                                         </InputGroup.Button>
                                     </InputGroup>
                                     <Form.HelpText>1m 32s</Form.HelpText>
@@ -58,7 +73,7 @@ export default function ForgetPasswordFeature(props: ForgetPasswordFeatureProps)
                                 </Form.Group>
 
                                 <VStack spacing={10}>
-                                    <Button appearance="primary" block>
+                                    <Button appearance="primary" block onClick={async ()=> await submit()}>
                                         Submit
                                     </Button>
                                     <a href="/signup">Create new account?</a>

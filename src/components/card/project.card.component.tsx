@@ -12,28 +12,31 @@ import { MdCategory } from "react-icons/md";
 import PageTopIcon from '@rsuite/icons/PageTop';
 import { FcSupport } from "react-icons/fc";
 import './style.scss'
+import { storage_base_path } from "@/utils/config";
 
 const ProjectCard = (props: any) => {
 
+    console.log("props?.data: ", props?.data)
+
     return (
         // card-view
-        <Panel id="card-view" className="project-card" bodyFill >
+        <Panel id="" className="project-card" bodyFill {...props}>
             <div>
-                <img src="https://cdn.pixabay.com/photo/2023/06/16/15/10/city-8068201_1280.jpg" />
+                <img src={storage_base_path + props?.data?.avatar_url} />
             </div>
             <div className="details-background">
             </div>
             <div className="details-panel">
-                <Panel header="Roboket">
+                <Panel header={props?.data?.name ?? 'No name found'}>
                     <Row className='main-info'>
                         <Col xs={4}><p title="Project type."><MdCategory /></p></Col>
-                        <Col xs={20}>{props?.data?.designation ? 'Web Application' : 'Web Application'}</Col>
+                        <Col xs={20}>{props?.data?.type ?? 'Found no type'}</Col>
                     </Row>
                     <Row className='sub-info'>
                         <Col xs={4}>
                             <p title="My contribution."><FcSupport /></p>
                         </Col>
-                        <Col xs={20}>{props?.data?.start_date ? 'Frontend.' : 'Frontend, Backend'}</Col>
+                        <Col xs={20}>{props?.data?.contribution ?? 'No contribution data found'}</Col>
                     </Row>
                 </Panel>
             </div>

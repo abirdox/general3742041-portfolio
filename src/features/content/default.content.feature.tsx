@@ -2,11 +2,11 @@
 import ExperienceCard from "@/components/card/experience.card.component";
 import ContentCard from "@/components/card/content.card.component";
 import { RootState } from "@/utils/store";
-import { fetchAllExperiences, fetchExperiencesByUser } from "@/utils/supabase-apis";
+import { fetchAllContents, fetchExperiencesByUser } from "@/utils/supabase-apis";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import { Panel, Placeholder, Col, Grid, Row, PanelProps } from "rsuite";
+import { Col, Grid, Row } from "rsuite";
 
 
 export default function DefaultContentFeature() {
@@ -16,18 +16,18 @@ export default function DefaultContentFeature() {
     const [edit, setEdit] = useState(false)
     const [create, setCreate] = useState(false)
     const [view, setView] = useState(false)
-    const [experiencesData, setExperiencesData] = useState<any[]>([])
+    const [contentsData, setContentsData] = useState<any[]>([])
     
     useEffect(() => {
-        fetchExperiences()
+        fetchContents()
     }, [])
 
-    const fetchExperiences = async () => {
-        fetchAllExperiences().then((response) => {
+    const fetchContents = async () => {
+        fetchAllContents().then((response) => {
             const { data, error } = response
             if (data) {
                 let experiences = data
-                setExperiencesData(experiences)
+                setContentsData(experiences)
             }
             if (error) toast.error(error.message)
             setLoading(false)
@@ -52,7 +52,7 @@ export default function DefaultContentFeature() {
                             </Row>
                             <Row className="show-grid">
                             {
-                                experiencesData.length ? experiencesData?.map(experience => {
+                                contentsData.length ? contentsData?.map(experience => {
                                     return (
                                         <Col xs={24} sm={12} md={8}  className="col-container">
                                             <ContentCard onClick={() => {

@@ -23,7 +23,7 @@ export default function DefaultAboutFeature(props: any) {
                                         </p>
                                 </Col>
                                 <Col xs={24} sm={24} mdHidden lgHidden xlHidden xxlHidden >
-                                    <img src={storage_base_path + contactData?.about_me_image_url} alt="Paris" />
+                                    <img className="about-pic" src={storage_base_path + contactData?.about_me_image_url} alt="Paris" />
                                 </Col>
                             </Col>
                         </Row>

@@ -14,7 +14,7 @@ export async function signInWithEmail(email: string, password: string) {
 }
 
 export async function resetPasswordForEmail(email: string) {
-    await supabase.auth.resetPasswordForEmail(email, {
+    return await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: 'http://example.com/account/update-password',
     })
 }
@@ -76,6 +76,48 @@ export async function updateServiceByUser(service: any, id: string, session?: Se
 
 export async function deleteServiceByUser(id: string, session?: Session) {
     return await supabase.from('service').delete().eq('user_id', session?.user.id).eq('id', id).select()
+}
+
+// Project
+export async function fetchAllProjects() {
+    return await supabase.from('project').select().order('start_date', { ascending: false })
+}
+
+export async function fetchProjectsByUser(session?: Session) {
+    return await supabase.from('project').select().eq('user_id', session?.user.id).order('start_date', { ascending: false })
+}
+
+export async function createProjectByUser(project: any, session?: Session) {
+    return await supabase.from('project').insert(project)
+}
+
+export async function updateProjectByUser(project: any, id: string, session?: Session) {
+    return await supabase.from('project').update(project).eq('user_id', session?.user.id).eq('id', id).select()
+}
+
+export async function deleteProjectByUser(id: string, session?: Session) {
+    return await supabase.from('project').delete().eq('user_id', session?.user.id).eq('id', id).select()
+}
+
+// Content
+export async function fetchAllContents() {
+    return await supabase.from('content').select().order('created_at', { ascending: false })
+}
+
+export async function fetchContentsByUser(session?: Session) {
+    return await supabase.from('content').select().eq('user_id', session?.user.id).order('created_at', { ascending: false })
+}
+
+export async function createContentByUser(content: any, session?: Session) {
+    return await supabase.from('content').insert(content)
+}
+
+export async function updateContentByUser(content: any, id: string, session?: Session) {
+    return await supabase.from('content').update(content).eq('user_id', session?.user.id).eq('id', id).select()
+}
+
+export async function deleteContentByUser(id: string, session?: Session) {
+    return await supabase.from('content').delete().eq('user_id', session?.user.id).eq('id', id).select()
 }
 
 // Storage

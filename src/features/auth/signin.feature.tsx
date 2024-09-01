@@ -80,7 +80,7 @@ export default function SignInFeature(props: SignInFeatureProps) {
                                     <Form.ControlLabel>Password</Form.ControlLabel>
 
                                     <InputGroup inside>
-                                        <Input type={visible ? 'text' : 'password'} />
+                                        <Input type={visible ? 'text' : 'password'} onChange={setPassword}/>
                                         <InputGroup.Button onClick={handleChange}>
                                             {visible ? <FaRegEye /> : <FaRegEyeSlash />}
                                         </InputGroup.Button>
@@ -95,11 +95,11 @@ export default function SignInFeature(props: SignInFeatureProps) {
                                 </VStack>
                             </Form>
 
-                            {/* <Divider>OR</Divider> */}
+                            <Divider>OR</Divider>
 
-                            {/* <Button endIcon={<FaEdit />} block href="/forget-password">
+                            <Button endIcon={<FaEdit />} block href="/forget-password">
                                 Forget Password
-                            </Button> */}
+                            </Button>
                         </Panel>
                     </Stack>
                 </Content>
